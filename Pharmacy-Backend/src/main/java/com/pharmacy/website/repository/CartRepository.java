@@ -1,0 +1,1 @@
+package com.pharmacy.website.repository; import com.pharmacy.website.entity.Cart; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface CartRepository extends JpaRepository<Cart,Long>{ Optional<Cart> findByUserId(Long userId); }

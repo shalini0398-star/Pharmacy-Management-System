@@ -1,0 +1,1 @@
+package com.pharmacy.website.dto; import lombok.*; @Getter @Setter @NoArgsConstructor @AllArgsConstructor public class CheckoutResponse { private String razorpayOrderId; private long amount; private String currency; private String keyId; }

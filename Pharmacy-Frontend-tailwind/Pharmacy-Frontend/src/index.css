@@ -1,0 +1,141 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+* {
+  box-sizing: border-box;
+  font-family: "Outfit", sans-serif;
+}
+
+@theme {
+  --color-primary: #059669;
+  --color-secondary: #0d9488;
+  --color-accent: #f59e0b;
+
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #0f172a;
+  --color-muted: #64748b;
+  --color-border: #e2e8f0;
+
+  --color-dark-bg: #020617;
+  --color-dark-surface: #1e293b;
+  --color-dark-text: #f8fafc;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-border);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-muted);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Dark Mode */
+.dark ::-webkit-scrollbar-track {
+  background: var(--color-dark-surface);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--color-muted);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-secondary);
+}
+
+html,
+body {
+  background-color: var(--color-background);
+  min-height: 100%;
+}
+
+.dark html,
+.dark body,
+html.dark,
+body.dark {
+  background-color: var(--color-dark-bg);
+}
+
+/* ------------------------------------------------------------------
+   Small reusable building blocks (all plain Tailwind utilities)
+------------------------------------------------------------------- */
+@layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply rounded-xl border border-border bg-surface dark:border-white/10 dark:bg-dark-surface;
+  }
+
+  /* Buttons: combine .btn with one variant, e.g. "btn btn-primary" */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium whitespace-nowrap transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3.5 text-base;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary/90;
+  }
+
+  .btn-outline {
+    @apply border border-primary text-primary hover:bg-primary hover:text-white;
+  }
+
+  .btn-soft {
+    @apply bg-primary/10 text-primary hover:bg-primary/20;
+  }
+
+  .btn-danger {
+    @apply border border-red-500/60 text-red-600 hover:bg-red-600 hover:text-white dark:text-red-400;
+  }
+
+  .btn-ghost {
+    @apply border border-border text-text hover:bg-background dark:border-white/10 dark:text-dark-text dark:hover:bg-white/5;
+  }
+
+  /* Form controls */
+  .input {
+    @apply w-full rounded-lg border border-border bg-surface px-3.5 py-2.5 text-sm text-text outline-none transition placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-white/10 dark:bg-dark-bg dark:text-dark-text;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-text dark:text-dark-text;
+  }
+
+  /* Alerts */
+  .alert {
+    @apply flex items-start gap-2 rounded-lg border px-4 py-3 text-sm;
+  }
+
+  .alert-error {
+    @apply border-red-200 bg-red-50 text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300;
+  }
+
+  .alert-success {
+    @apply border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300;
+  }
+
+  .alert-warning {
+    @apply border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300;
+  }
+}

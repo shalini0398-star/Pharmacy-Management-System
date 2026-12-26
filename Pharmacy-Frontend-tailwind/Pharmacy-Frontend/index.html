@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/" href="/drugs.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediCare - Online Pharmacy</title>
+
+    <!-- connect to the font server early, so the text does not change shape late -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Apply saved / system theme before first paint (no flash) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var dark = saved
+            ? saved === "dark"
+            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.classList.toggle("dark", dark);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="text-text dark:text-dark-text">
+    <div id="root"></div>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+package com.pharmacy.website.dto; import lombok.*; @Getter @Setter public class PaymentVerificationRequest { private String razorpayOrderId; private String razorpayPaymentId; private String razorpaySignature; }
